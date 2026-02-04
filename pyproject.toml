@@ -1,0 +1,38 @@
+[project]
+name = "micro-frameworks"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "black>=26.1.0",
+    "isort>=7.0.0",
+    "pre-commit>=4.5.1",
+]
+
+[tool.uv.workspace]
+members = [
+    "fastapi-hello-world",
+    "litestar-hello-world",
+    "django-hello-world",
+]
+
+[tool.isort]
+# isort settings
+profile = "black"
+line_length = 100
+
+[tool.black]
+# Black settings
+line-length = 100
+skip-string-normalization = true
+include = "./*.py"
+extend-exclude = '''
+/(\\.venv|\\.git|__pycache__)/
+'''
+force-exclude = '''
+/(\\.venv|\\.git|__pycache__)/
+'''
